@@ -115,6 +115,11 @@ Research/
 
 ## Installation
 
+### run the vertual environment
+```bash
+source venv/Scripts/activate
+```
+
 ### 1. Install Dependencies
 
 ```bash
