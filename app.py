@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 from recommender import recommend
 import traceback
@@ -9,12 +9,6 @@ CORS(app)  # Enable CORS for all routes
 # Configure Flask
 app.config['JSON_SORT_KEYS'] = False
 app.config['JSONIFY_PRETTYPRINT_REGULAR'] = True
-
-
-@app.route('/')
-def index():
-    """Serve the main page"""
-    return render_template('index.html')
 
 
 @app.route('/api/recommend', methods=['POST'])
@@ -30,6 +24,8 @@ def get_recommendation():
         if not user_data:
             return jsonify({'error': 'No user data provided'}), 400
         
+        print("Received user data for recommendation:", user_data)
+
         # Validate required fields
         required_fields = ['age_nearest_bday', 'gender', 'monthly_income', 'primary_goal']
         missing_fields = [field for field in required_fields if field not in user_data]
@@ -107,11 +103,11 @@ def internal_error(error):
 
 if __name__ == '__main__':
     print("\n" + "="*80)
-    print("INSURANCE RECOMMENDATION SYSTEM - WEB APPLICATION")
+    print("INSURANCE RECOMMENDATION SYSTEM - API SERVER")
     print("="*80)
-    print("\nStarting Flask server...")
-    print("Access the application at: http://127.0.0.1:5000")
-    print("API endpoint: http://127.0.0.1:5000/api/recommend")
+    print("\nStarting Flask API server...")
+    print("API Endpoint: http://127.0.0.1:5000/api/recommend (POST)")
+    print("Health Check: http://127.0.0.1:5000/api/health (GET)")
     print("="*80 + "\n")
     
     app.run(debug=True, host='0.0.0.0', port=5000)
