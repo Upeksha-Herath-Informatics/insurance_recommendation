@@ -174,6 +174,8 @@ def recommend(user, explain=True, top_riders=10):
         
         # All policy scores for comparison
         result['all_policy_scores'] = policy_scores
+
+        print("Generated explanations for policy and riders.")
     
     return result
 
